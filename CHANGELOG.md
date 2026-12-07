@@ -15,8 +15,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Security
+
+- Bumped dnspython to 2.9.2 ([CVE-2026-128089]) and filelock to 4.3.3 ([CVE-2026-144349]) in `uv.lock`. Both are transitive dependencies, so no `pyproject.toml` constraint changed.
+
 ### Changed
 
+- Raised the employee example's `requires-python` floor from `>=3.10` to `>=3.11`. dnspython 2.9.2 requires Python 3.11+, so the `>=3.10` floor forced a split pin that kept the vulnerable 2.8.0 on the 3.10 branch with no patched release to move to.
 - Migrated to mcp 2.x, lifting the `<2.0.0` cap added in 0.2.1 ([#140]).
 - Moved the example agents off `langchain-mcp-adapters` to the `langchain.mcp` namespace shipped in `langchain[mcp]`. The standalone adapter is archived upstream and cannot support mcp 2.x. The in-tree namespace is where MCP support is maintained going forward.
 - Updated the example MCP servers for mcp 2.x.
@@ -202,3 +207,5 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 [#142]: https://github.com/IBM/smith/pull/142
 [#143]: https://github.com/IBM/smith/pull/143
 [#144]: https://github.com/IBM/smith/pull/144
+[CVE-2026-128089]: https://nvd.nist.gov/vuln/detail/CVE-2026-128089
+[CVE-2026-144349]: https://nvd.nist.gov/vuln/detail/CVE-2026-144349
